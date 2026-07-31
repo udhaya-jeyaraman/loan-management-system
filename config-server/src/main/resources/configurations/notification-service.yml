@@ -1,0 +1,54 @@
+server:
+  port: 10050
+
+spring:
+  main:
+    allow-bean-definition-overriding: true
+  datasource:
+    url: jdbc:postgresql://localhost:5432/notification
+    username: postgres
+    password: admin
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      connection-timeout: 5000
+      maximum-pool-size: 5
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  mail:
+    host: mail-dev
+    port: 1025
+    username: admin
+    password: admin
+    properties:
+      mail:
+        smtp:
+          starttls:
+            enable: false
+          auth: false
+          connectiontimeout: 5000
+          timeout: 3000
+          writetimeout: 5000
+
+  kafka:
+    bootstrap-servers: localhost:9092
+
+    consumer:
+      group-id: notification-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
+
+  application:
+    topics:
+      transaction-events: transaction-events
+      account-events: account-events
